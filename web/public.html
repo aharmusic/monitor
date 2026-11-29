@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uptime status - Aharmonitor</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" href="/icon.png"><meta name="robots" content="noindex"><meta name="theme-color" content="#070a12">
+<style>
+:root{--bg:#070a12;--card:#0f1528;--bd:#202b4d;--tx:#eaf0ff;--mu:#93a0c4;--ac:#5b8cff;--ac2:#9b6bff;--ok:#27d980;--bad:#ff5d6c;--warn:#ffc547}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg) no-repeat;background-image:radial-gradient(900px 480px at 12% -8%,#1b2c6b,transparent 60%),radial-gradient(700px 400px at 100% 0,#3a1d6c,transparent 55%)}
+a{color:var(--ac);text-decoration:none}.wrap{max-width:860px;margin:0 auto;padding:22px 16px 50px}.mu{color:var(--mu)}.sm{font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.logo{font-weight:800;font-size:18px;color:var(--tx);display:inline-flex;align-items:center}.logo svg{filter:drop-shadow(0 0 10px rgba(124,92,255,.7))}
+.card{background:linear-gradient(160deg,rgba(24,33,66,.8),rgba(13,19,38,.8));border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:16px}
+.hero{display:flex;gap:18px;align-items:center;border-color:rgba(39,217,128,.45);background:linear-gradient(160deg,rgba(14,52,40,.8),rgba(13,19,38,.8))}.hero.down{border-color:rgba(255,93,108,.55);background:linear-gradient(160deg,rgba(66,20,30,.8),rgba(13,19,38,.8))}.hero.paused,.hero.pending{border-color:var(--bd);background:rgba(15,21,40,.8)}
+.hero h1{margin:2px 0 4px;font-size:26px;letter-spacing:-.5px}
+.orb{flex:none;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dffbf,#17b868);box-shadow:0 0 30px rgba(39,217,128,.6);animation:p 2s infinite}.down .orb{background:radial-gradient(circle at 35% 30%,#ff9aa5,#e0283b);box-shadow:0 0 30px rgba(255,93,108,.6)}.paused .orb,.pending .orb{background:#46507a;box-shadow:none;animation:none}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(39,217,128,.5)}100%{box-shadow:0 0 0 14px rgba(39,217,128,0)}}
+.mb{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center}.gw{text-align:center}.gl{font-size:11px;color:var(--mu);letter-spacing:.5px;margin-top:-4px}
+.gg{width:100%;max-width:200px}.gtrack{fill:none;stroke:#1b2548;stroke-width:9;stroke-linecap:round}.gval{fill:none;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(120,160,255,.45))}.gt{fill:#eaf0ff;font:700 15px system-ui,sans-serif}.gtick{stroke:#33407a;stroke-width:1.5}.gneedle{stroke:#eaf0ff;stroke-width:2.5;stroke-linecap:round}
+.kvs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kv{background:rgba(255,255,255,.03);border:1px solid var(--bd);border-radius:10px;padding:10px 4px;text-align:center}.kv b{display:block;font-size:18px}.kv span{font-size:11px;color:var(--mu)}
+h3{margin:0 0 10px;font-size:14px;letter-spacing:.5px;color:var(--mu);text-transform:uppercase}
+.ub{display:flex;gap:2px;height:38px}.ub i{flex:1;border-radius:3px;background:#1a2342}.ub i.g{background:linear-gradient(180deg,#3df59a,#17b868);box-shadow:0 0 8px rgba(39,217,128,.35)}.ub i.w{background:linear-gradient(180deg,#ffd36b,#e6a100)}.ub i.r{background:linear-gradient(180deg,#ff7c89,#e0283b)}
+.ubl{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin:5px 0 0}.spk{width:100%;height:60px;display:block}
+.ev{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}.ev:last-child{border:0}
+footer{text-align:center;color:var(--mu);font-size:13px;margin-top:26px}
+@media(max-width:620px){.mb{grid-template-columns:1fr}.kvs{grid-template-columns:1fr 1fr}.hero h1{font-size:21px}}
+</style></head><body><div class="wrap">
+<div class="top"><a class="logo" href="/"><svg width="28" height="28" style="vertical-align:-7px;margin-right:8px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e8cff"/><stop offset="1" stop-color="#9b5cff"/></linearGradient></defs><rect width="512" height="512" rx="128" fill="url(#g)"/><circle cx="256" cy="266" r="162" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="16"/><path d="M84 272H176L215 155L280 379L313 272H430" fill="none" stroke="#fff" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/><circle cx="408" cy="104" r="58" fill="#fff"/><circle cx="408" cy="104" r="38" fill="#2fcc8e"/></svg>Aharmonitor</a><span class="mu sm">Public status page</span></div>
+<div id="app"><div class="card mu">Loading...</div></div>
+<footer>Powered by <a href="/">Aharmonitor</a> · <span id="upd">live</span></footer></div>
+<script>
+function arc(cx,cy,r,a0,a1){var q=Math.PI/180;return "M"+(cx+r*Math.cos(a0*q)).toFixed(1)+" "+(cy-r*Math.sin(a0*q)).toFixed(1)+" A"+r+" "+r+" 0 0 1 "+(cx+r*Math.cos(a1*q)).toFixed(1)+" "+(cy-r*Math.sin(a1*q)).toFixed(1)}
+function gcol(ms){return ms<300?"#27d980":ms<800?"#ffc547":"#ff5d6c"}
+function gauge(ms,ok,max){
+ var f=ok&&ms>0?Math.min(ms/max,1):0,a=180-180*f,q=Math.PI/180,c=ok&&ms>0?gcol(ms):"#ff5d6c";
+ var s='<svg viewBox="0 0 140 96" class="gg"><path d="'+arc(70,74,54,180,0)+'" class="gtrack"/>';
+ if(f>0.01)s+='<path d="'+arc(70,74,54,180,Math.max(a,.5))+'" class="gval" stroke="'+c+'"/>';
+ for(var i=0;i<=10;i++){var t=(180-18*i)*q;s+='<line class="gtick" x1="'+(70+42*Math.cos(t)).toFixed(1)+'" y1="'+(74-42*Math.sin(t)).toFixed(1)+'" x2="'+(70+46*Math.cos(t)).toFixed(1)+'" y2="'+(74-46*Math.sin(t)).toFixed(1)+'"/>'}
+ s+='<line class="gneedle" x1="70" y1="74" x2="'+(70+38*Math.cos(a*q)).toFixed(1)+'" y2="'+(74-38*Math.sin(a*q)).toFixed(1)+'"/><circle cx="70" cy="74" r="5" fill="'+c+'"/>';
+ s+='<text x="70" y="91" text-anchor="middle" class="gt">'+(ok&&ms>0?ms+" ms":ok?"OK":"DOWN")+'</text></svg>';return s}
+function ring(p){var c=2*Math.PI*34,col=p>=99.9?"#27d980":p>=95?"#ffc547":"#ff5d6c";
+ return '<svg viewBox="0 0 90 90" class="rg"><circle cx="45" cy="45" r="34" class="gtrack"/><circle cx="45" cy="45" r="34" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(p/100*c).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 45 45)"/><text x="45" y="50" text-anchor="middle" class="gt">'+(p>=99.995?"100":p.toFixed(1))+'%</text></svg>'}
+function hourly(m,n){
+ var now=Math.floor(Date.now()/3600000),cr=Math.floor((m.created||Date.now())/3600000),per=m.type==="heartbeat"?1:m.type==="domain"?1440:(m.interval||5),exp=Math.max(1,60/per),hf=m.hf||{},out=[];
+ for(var i=n-1;i>=0;i--){var h=now-i;if(h<cr){out.push(-1);continue}out.push(Math.max(0,1-(hf[h]||0)/exp))}return out}
+function upct(m,n){var a=hourly(m,n).filter(function(x){return x>=0});return a.length?a.reduce(function(s,x){return s+x},0)/a.length*100:null}
+function pc(p){return p===null?"-":p>=99.995?"100%":p.toFixed(2)+"%"}
+function ubars(m){var n=48;return hourly(m,n).map(function(u,i){var c=u<0?"n":u>=.999?"g":u>=.95?"w":"r";return '<i class="'+c+'" title="'+(n-1-i)+'h ago - '+(u<0?"no data":(u*100).toFixed(1)+"% up")+'"></i>'}).join("")}
+function spark(m){
+ var sp=(m.sp||[]).filter(function(x){return x[1]>0}).slice(-40);
+ if(sp.length<2)return '<div class="spk0 mu sm">Collecting response-time data...</div>';
+ var mx=Math.max.apply(null,sp.map(function(x){return x[1]})),pts=sp.map(function(x,i){return (i*300/(sp.length-1)).toFixed(1)+","+(40-(x[1]/mx)*34).toFixed(1)}).join(" ");
+ return '<svg viewBox="0 0 300 44" preserveAspectRatio="none" class="spk"><defs><linearGradient id="sg'+m.id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8cff" stop-opacity=".45"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></linearGradient></defs><polygon points="0,44 '+pts+' 300,44" fill="url(#sg'+m.id+')"/><polyline points="'+pts+'" fill="none" stroke="#6aa0ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'}
+
+var tk=location.pathname.split("/").pop();
+function esc(s){return String(s==null?"":s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function dur(ms){var s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+"d "+h+"h":h?h+"h "+m+"m":m+"m"}
+function dbars(m){var h=hourly(m,720),o="";for(var d=0;d<30;d++){var g=h.slice(d*24,d*24+24).filter(function(x){return x>=0}),u=g.length?g.reduce(function(a,b){return a+b},0)/g.length:-1;o+='<i class="'+(u<0?"":u>=.999?"g":u>=.95?"w":"r")+'" title="'+(29-d)+'d ago - '+(u<0?"no data":(u*100).toFixed(2)+"% up")+'"></i>'}return o}
+function render(m){
+ m.id="pub";var st=m.paused?"paused":m.up===true?"up":m.up===false?"down":"pending",l=m.last;
+ var title={up:"Operational",down:"Down",paused:"Monitoring paused",pending:"Waiting for first check"}[st];
+ var timed=m.type==="http"||m.type==="keyword"||m.type==="tcp"||m.type==="dns";
+ var sp=(m.sp||[]).filter(function(x){return x[1]>0}),avg=sp.length?Math.round(sp.reduce(function(s,x){return s+x[1]},0)/sp.length):0;
+ var ev=(m.events||[]).map(function(e){return '<div class="ev"><span>'+(e.up?"✅ Recovered":"🔴 Went down")+'</span><span class="mu">'+new Date(e.t).toLocaleString()+'</span></div>'}).join("")||'<div class="mu sm">No incidents recorded.</div>';
+ document.title=m.name+" - "+title;
+ $("#app").innerHTML='<div class="card hero '+st+'"><div class="orb"></div><div><div class="sm mu">'+esc(m.type).toUpperCase()+' MONITOR</div><h1>'+esc(m.name)+'</h1><div>'+title+(m.since&&m.up!==null&&!m.paused?' <span class="mu">for '+dur(Date.now()-m.since)+'</span>':"")+'</div></div></div>'
+ +'<div class="card"><div class="mb">'+(timed?'<div class="gw">'+gauge(l&&l.ms||0,st==="up",1500)+'<div class="gl">RESPONSE TIME</div></div>':'<div class="gw" style="font-size:54px">'+(m.type==="heartbeat"?"💓":"📅")+'</div>')
+ +'<div class="kvs"><div class="kv"><b>'+pc(upct(m,24))+'</b><span>24 hours</span></div><div class="kv"><b>'+pc(upct(m,168))+'</b><span>7 days</span></div><div class="kv"><b>'+pc(upct(m,720))+'</b><span>30 days</span></div><div class="kv"><b>'+(timed&&avg?avg+" ms":"-")+'</b><span>avg speed</span></div></div></div></div>'
+ +'<div class="card"><h3>Last 48 hours</h3><div class="ub">'+ubars(m)+'</div><div class="ubl"><span>48h ago</span><span>now</span></div></div>'
+ +'<div class="card"><h3>Last 30 days</h3><div class="ub">'+dbars(m)+'</div><div class="ubl"><span>30 days ago</span><span>today</span></div></div>'
+ +(timed&&sp.length>1?'<div class="card"><h3>Response time</h3>'+spark(m)+'</div>':"")
+ +'<div class="card"><h3>Recent incidents</h3>'+ev+'</div>';
+ $("#upd").textContent="updated "+new Date().toLocaleTimeString()}
+function $(s){return document.querySelector(s)}
+function load(){fetch("/api/public/"+tk).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){$("#app").innerHTML='<div class="card" style="text-align:center"><h2>Status link not found</h2><p class="mu">This link is invalid or the owner stopped sharing it.</p></div>'})}
+load();setInterval(load,30000);
+</script></body></html>
